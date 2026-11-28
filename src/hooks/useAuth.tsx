@@ -108,8 +108,11 @@ function translateAuthError(message: string): string {
   if (message.includes("Email not confirmed")) {
     return "Подтвердите email по ссылке из письма и войдите снова.";
   }
-  if (message.includes("rate limit")) {
-    return "Слишком много попыток. Подождите минуту и попробуйте снова.";
+  if (message.toLowerCase().includes("email rate limit")) {
+    return "Supabase временно ограничил отправку писем. Минута ожидания может не помочь. Если аккаунт уже создан, перейдите на страницу входа; повторная регистрация не нужна.";
+  }
+  if (message.toLowerCase().includes("rate limit")) {
+    return "Слишком много запросов к серверу авторизации. Повторите позже: время ограничения задаёт Supabase.";
   }
   if (message.includes("unable to validate email") || message.includes("invalid email")) {
     return "Введите корректный email.";
