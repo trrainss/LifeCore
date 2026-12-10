@@ -79,12 +79,12 @@ export default function Settings() {
           </Card>
 
           <Card className="rise-in">
-            <SectionTitle title="Данные" subtitle="хранятся в облачной базе" />
+            <SectionTitle title="Данные" subtitle="сохраняются в этом браузере" />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-md text-sm leading-relaxed text-core-muted">
-                Сброс очистит таблицы в вашей базе Supabase и вернёт демонстрационный
-                набор данных: привычки, транзакции за 30 дней, журнал здоровья и задачи.
-                Текущие изменения будут потеряны.
+                Регистрация не требуется. Данные доступны на этом устройстве в этом
+                браузере. При очистке данных сайта они будут удалены.
+                Сброс удалит привычки, задачи, финансы и журнал здоровья.
               </p>
               {confirmReset ? (
                 <div className="flex gap-2">

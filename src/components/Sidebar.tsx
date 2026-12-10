@@ -1,6 +1,5 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import Icon from "./Icon";
-import { useAuth } from "../hooks/useAuth";
 
 const nav = [
   { to: "/", label: "Панель дня", icon: "dashboard" },
@@ -20,13 +19,6 @@ export default function Sidebar({
   open: boolean;
   onClose: () => void;
 }) {
-  const { user, signOut } = useAuth();
-  const navigate = useNavigate();
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate("/login");
-  };
   return (
     <>
       {/* Затемнение для мобильного меню */}
@@ -78,18 +70,8 @@ export default function Sidebar({
             ))}
           </nav>
 
-          {/* Аккаунт и выход */}
-          <div className="mt-4 border-t border-black/5 pt-3">
-            <div className="mb-2 truncate px-3 text-xs text-core-muted">
-              {user?.email}
-            </div>
-            <button
-              onClick={handleSignOut}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-core-muted transition-all duration-200 hover:bg-core-bad/[0.07] hover:text-core-bad"
-            >
-              <Icon name="close" size={17} />
-              Выйти
-            </button>
+          <div className="mt-4 border-t border-black/5 px-3 pt-3 text-xs leading-relaxed text-core-muted">
+            Без регистрации. Данные сохраняются в этом браузере.
           </div>
         </div>
       </aside>
